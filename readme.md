@@ -38,3 +38,24 @@ c14 jamabandi
 ```
 
 Some of the accounts have no land record data attached to them. For instance, http://land.bihar.gov.in/Ror/ViewRoRReportNew.aspx?SID=0pk0y0fa3lswwz1nc4zuyl3w&LHID=3101090651000035&KNo=32 
+
+### Restart boundaries in notebook 02
+
+The first chunk starts after the CSV header. To resume after *n* accounts,
+skip rows 1 through *n* inclusive, keeping row 0 as the header. The previous
+ranges scheduled account position 100,000 twice. The corrected ranges are
+for a fresh run with the original row order and one line per account.
+Do not mix old and new restart positions or append a completed chunk again.
+
+Saved notebook outputs predate this correction. The last batch shows an
+exception, so check account coverage and plot parsing against the source
+before using totals. Multiple plots per account are expected. A matching
+account ID alone does not establish that every plot was recorded.
+
+Run `python3 -m unittest discover -s tests` with pandas to check the
+boundaries on synthetic rows without contacting the portal.
+
+In notebooks 02 and 03 an empty response now stops processing. Check the
+failed batch before restarting. A returned account page without a plot
+table retains its metadata with empty plot fields so that the CSV columns
+stay consistent. A nonempty error page can still require manual inspection.
