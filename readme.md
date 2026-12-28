@@ -54,3 +54,8 @@ account ID alone does not establish that every plot was recorded.
 
 Run `python3 -m unittest discover -s tests` with pandas to check the
 boundaries on synthetic rows without contacting the portal.
+
+In notebooks 02 and 03 an empty response now stops processing. Check the
+failed batch before restarting. A returned account page without a plot
+table retains its metadata with empty plot fields so that the CSV columns
+stay consistent. A nonempty error page can still require manual inspection.
